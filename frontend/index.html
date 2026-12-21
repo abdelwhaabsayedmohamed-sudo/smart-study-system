@@ -1,18 +1,407 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0755b5">
     <title>SMART STUDY SYSTEM</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <script src="script.js"></script>
+<div class="app-shell">
+
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar">
+        <div class="side-brand">
+            <div class="brand-icon">🎓</div>
+            <span>SMART STUDY</span>
+        </div>
+
+        <nav class="side-nav">
+            <button class="nav-item active" data-page="home">
+                <span>⌂</span><small>الرئيسية</small>
+            </button>
+            <button class="nav-item" data-page="subjects">
+                <span>📖</span><small>المواد</small>
+            </button>
+            <button class="nav-item" data-page="tasks">
+                <span>☑</span><small>المهام</small>
+            </button>
+            <button class="nav-item" data-page="exams">
+                <span>📋</span><small>الامتحانات</small>
+            </button>
+            <button class="nav-item" data-page="reports">
+                <span>▥</span><small>التقارير</small>
+            </button>
+            <button class="nav-item" data-page="settings">
+                <span>⚙</span><small>الإعدادات</small>
+            </button>
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn">
+            <span>⇥</span>
+            <small>تسجيل الخروج</small>
+        </button>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-area">
+
+        <!-- الشريط العلوي -->
+        <header class="topbar">
+            <div class="user-info">
+                <div class="avatar">👨🏻‍🎓</div>
+                <div>
+                    <strong>عبدالوهاب سيد</strong>
+                    <span>Welcome Back!</span>
+                </div>
+            </div>
+
+            <div class="system-brand">
+                <div class="brand-icon">🎓</div>
+                <div>
+                    <h1>SMART STUDY SYSTEM</h1>
+                    <p>Plan • Study • Track • Achieve</p>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-btn" id="notificationBtn" title="الإشعارات">
+                    🔔<span class="notification-dot">3</span>
+                </button>
+                <button class="icon-btn" id="themeBtn" title="تغيير المظهر">🌙</button>
+                <button class="menu-btn" id="menuBtn">☰</button>
+            </div>
+        </header>
+
+        <!-- الصفحات -->
+        <div class="page-container">
+
+            <!-- الرئيسية -->
+            <section class="page active" id="homePage">
+
+                <div class="welcome-banner">
+                    <div class="banner-content">
+                        <span class="banner-small">SMART STUDY SYSTEM</span>
+                        <h2>سوف نبقى هنا ..</h2>
+                        <div class="banner-line"></div>
+                        <p>نحو مستقبل أفضل مع العلم والمعرفة</p>
+                    </div>
+                    <div class="banner-illustration">🎓📚💡</div>
+                </div>
+
+                <!-- البطاقات الرئيسية -->
+                <div class="quick-cards">
+
+                    <article class="quick-card purple">
+                        <div class="quick-icon">🏆</div>
+                        <h3>الاختبارات</h3>
+                        <p>اختبر نفسك وتابع نتائجك</p>
+                        <button class="action-btn" data-go="exams">
+                            دخول الآن <span>❯</span>
+                        </button>
+                    </article>
+
+                    <article class="quick-card green">
+                        <div class="quick-icon">📋</div>
+                        <h3>مهامي اليومية</h3>
+                        <p>نظم مهامك وأهدافك</p>
+                        <button class="action-btn" data-go="tasks">
+                            دخول الآن <span>❯</span>
+                        </button>
+                    </article>
+
+                    <article class="quick-card blue">
+                        <div class="quick-icon">📊</div>
+                        <h3>متابعة إنجازاتك</h3>
+                        <p>اعرف نسبة إنجازك</p>
+                        <button class="action-btn" data-go="reports">
+                            دخول الآن <span>❯</span>
+                        </button>
+                    </article>
+
+                </div>
+
+                <!-- المواد الدراسية -->
+                <div class="section-heading">
+                    <h2>📚 مواد الدراسة</h2>
+                    <button class="text-link" data-go="subjects">عرض الكل ←</button>
+                </div>
+
+                <div class="subjects-grid">
+
+                    <button class="subject-card" data-subject="Introduction to Computer Science">
+                        <span>💻</span>
+                        <strong>Introduction to<br>Computer Science</strong>
+                        <small>فتح المادة ←</small>
+                    </button>
+
+                    <button class="subject-card" data-subject="Electronics">
+                        <span>⚛️</span>
+                        <strong>Electronics</strong>
+                        <small>فتح المادة ←</small>
+                    </button>
+
+                    <button class="subject-card" data-subject="Physics">
+                        <span>⚛️</span>
+                        <strong>Physics</strong>
+                        <small>فتح المادة ←</small>
+                    </button>
+
+                    <button class="subject-card" data-subject="Math Zero">
+                        <span>🧮</span>
+                        <strong>Math Zero</strong>
+                        <small>فتح المادة ←</small>
+                    </button>
+
+                    <button class="subject-card" data-subject="Math 1">
+                        <span>∫</span>
+                        <strong>Math 1</strong>
+                        <small>فتح المادة ←</small>
+                    </button>
+
+                </div>
+
+                <!-- الإحصائيات والامتحان -->
+                <div class="bottom-grid">
+
+                    <div class="panel statistics-panel">
+                        <div class="panel-heading">
+                            <h3>📊 إحصائياتك العامة</h3>
+                        </div>
+
+                        <div class="statistics-content">
+                            <div class="circle-progress" id="generalProgress">
+                                <div class="circle-inner">
+                                    <strong id="generalPercent">72%</strong>
+                                </div>
+                            </div>
+
+                            <div class="statistics-list">
+                                <div><i class="dot green-dot"></i> تم الإتقان <strong id="masteredCount">5</strong></div>
+                                <div><i class="dot blue-dot"></i> تمت المذاكرة <strong id="studiedCount">8</strong></div>
+                                <div><i class="dot orange-dot"></i> يحتاج إلى مراجعة <strong id="reviewCount">3</strong></div>
+                                <div><i class="dot gray-dot"></i> لم يبدأ <strong id="notStartedCount">4</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel exam-panel">
+                        <div class="panel-heading">
+                            <h3>📅 أقرب امتحان</h3>
+                        </div>
+
+                        <div class="exam-preview">
+                            <div>
+                                <strong>Math 1 - Chapter 1</strong>
+                                <p>عدد الأسئلة: 30</p>
+                                <p>الوقت: 60 دقيقة</p>
+                                <button class="primary-btn" id="startExamBtn">
+                                    ابدأ الآن ▶
+                                </button>
+                            </div>
+                            <div class="exam-icon">📝</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- صفحة المواد -->
+            <section class="page" id="subjectsPage">
+                <div class="page-title">
+                    <div>
+                        <h2>المواد الدراسية</h2>
+                        <p>اختر المادة التي تريد مذاكرتها</p>
+                    </div>
+                </div>
+                <div class="subjects-grid full-subjects" id="allSubjects"></div>
+            </section>
+
+            <!-- صفحة المادة -->
+            <section class="page" id="subjectDetailsPage">
+                <div class="page-title subject-title">
+                    <button class="back-btn" data-go="subjects">❮ رجوع</button>
+                    <div>
+                        <h2 id="subjectName">Math 1</h2>
+                        <p id="subjectSubtitle">Calculus with Analytic Geometry</p>
+                    </div>
+                </div>
+
+                <div class="panel course-progress-panel">
+                    <h3>نسبة الإنجاز الكلية</h3>
+
+                    <div class="course-progress-content">
+                        <div class="large-circle" id="subjectProgressCircle">
+                            <strong id="subjectPercent">60%</strong>
+                        </div>
+
+                        <div class="course-stats">
+                            <div>
+                                <strong id="subjectMastered">3</strong>
+                                <span>أجزاء متقنة</span>
+                            </div>
+                            <div>
+                                <strong id="subjectStudying">2</strong>
+                                <span>أجزاء قيد المذاكرة</span>
+                            </div>
+                            <div>
+                                <strong id="subjectRemaining">3</strong>
+                                <span>أجزاء لم تكتمل</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-heading chapter-heading">
+                    <h2>🏆 الشابترات</h2>
+                </div>
+
+                <div class="chapters-grid" id="chaptersGrid"></div>
+
+                <div class="panel activities-panel">
+                    <div class="panel-heading blue-heading">
+                        <h3>☷ آخر الأنشطة</h3>
+                    </div>
+                    <div id="recentActivities"></div>
+                </div>
+
+                <button class="primary-btn full-btn" id="studyBtn">
+                    ▶ بدء المذاكرة
+                </button>
+            </section>
+
+            <!-- صفحة المهام -->
+            <section class="page" id="tasksPage">
+                <div class="page-title">
+                    <div>
+                        <h2>مهامي اليومية</h2>
+                        <p>نظم مهامك وتابع تقدمك اليومي</p>
+                    </div>
+                </div>
+
+                <div class="panel task-panel">
+                    <form id="taskForm" class="task-form">
+                        <input type="text" id="taskInput" placeholder="اكتب المهمة الجديدة..." required>
+                        <button class="primary-btn" type="submit">+ إضافة مهمة</button>
+                    </form>
+                    <div class="task-summary" id="taskSummary"></div>
+                    <div id="tasksList"></div>
+                </div>
+            </section>
+
+            <!-- صفحة الاختبارات -->
+            <section class="page" id="examsPage">
+                <div class="page-title">
+                    <div>
+                        <h2>الاختبارات</h2>
+                        <p>اختبر معلوماتك وتابع مستواك</p>
+                    </div>
+                </div>
+
+                <div class="exam-cards">
+                    <div class="panel exam-card">
+                        <div class="quick-icon">🧮</div>
+                        <h3>Math 1 - Chapter 1</h3>
+                        <p>عدد الأسئلة: 30</p>
+                        <p>الوقت: 60 دقيقة</p>
+                        <span class="difficulty">المستوى: متوسط</span>
+                        <button class="primary-btn exam-launch">ابدأ الاختبار</button>
+                    </div>
+
+                    <div class="panel exam-card">
+                        <div class="quick-icon">💻</div>
+                        <h3>Programming Basics</h3>
+                        <p>اختبار أساسيات البرمجة</p>
+                        <p>عدد الأسئلة: 30</p>
+                        <span class="difficulty">المستوى: مبتدئ</span>
+                        <button class="primary-btn exam-launch">ابدأ الاختبار</button>
+                    </div>
+                </div>
+
+                <div class="panel" id="examArea">
+                    <div class="empty-state">اختر اختبارًا للبدء.</div>
+                </div>
+            </section>
+
+            <!-- صفحة التقارير -->
+            <section class="page" id="reportsPage">
+                <div class="page-title">
+                    <div>
+                        <h2>متابعة إنجازاتك</h2>
+                        <p>تابع تطور مستواك الدراسي</p>
+                    </div>
+                </div>
+
+                <div class="panel report-panel">
+                    <h3>نسبة الإنجاز العامة</h3>
+                    <div class="report-progress">
+                        <div class="large-circle" id="reportCircle">
+                            <strong id="reportPercent">72%</strong>
+                        </div>
+                    </div>
+                    <div class="report-details" id="reportDetails"></div>
+                </div>
+            </section>
+
+            <!-- الإعدادات -->
+            <section class="page" id="settingsPage">
+                <div class="page-title">
+                    <div>
+                        <h2>الإعدادات</h2>
+                        <p>إدارة تفضيلات النظام</p>
+                    </div>
+                </div>
+
+                <div class="panel settings-panel">
+                    <div class="setting-row">
+                        <div>
+                            <strong>المظهر الليلي</strong>
+                            <p>تغيير ألوان واجهة النظام</p>
+                        </div>
+                        <button class="toggle-btn" id="settingsThemeBtn">تغيير المظهر</button>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>إعادة ضبط بيانات التجربة</strong>
+                            <p>إعادة المهام والإنجازات إلى الوضع الافتراضي</p>
+                        </div>
+                        <button class="danger-btn" id="resetBtn">إعادة الضبط</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- نافذة الإشعارات -->
+<div class="modal" id="notificationModal">
+    <div class="modal-content">
+        <button class="modal-close" data-close="notificationModal">×</button>
+        <h3>الإشعارات</h3>
+        <p>مرحبًا بك في SMART STUDY SYSTEM.</p>
+        <p>لا تنسَ متابعة مهامك اليومية.</p>
+    </div>
+</div>
+
+<!-- نافذة تفاصيل الشابتر -->
+<div class="modal" id="chapterModal">
+    <div class="modal-content">
+        <button class="modal-close" data-close="chapterModal">×</button>
+        <h3 id="chapterModalTitle">Chapter</h3>
+        <p id="chapterModalText">تفاصيل الشابتر</p>
+        <div class="chapter-actions">
+            <button class="primary-btn" id="markChapterBtn">تحديث حالة الشابتر</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
-
 
 
